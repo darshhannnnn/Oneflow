@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import {
   Building2,
   Calendar,
@@ -58,7 +59,17 @@ export default function NewSalesOrderPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [requestedAmount, setRequestedAmount] = useState("");
   const [note, setNote] = useState("");
+
+  // Initialize requested amount with project budget when project is selected
+  useEffect(() => {
+    if (selectedProject) {
+      setRequestedAmount(selectedProject.budget ? selectedProject.budget.toString() : "");
+    } else {
+      setRequestedAmount("");
+    }
+  }, [selectedProject]);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -124,8 +135,8 @@ export default function NewSalesOrderPage() {
           status: "PENDING_APPROVAL",
           note: note || `Sales order request for ${selectedProject.name}`,
           currency: "INR",
-          subtotal: selectedProject.budget || 0,
-          total: selectedProject.budget || 0,
+          subtotal: parseFloat(requestedAmount) || 0,
+          total: parseFloat(requestedAmount) || 0,
           taxTotal: 0,
           lines: [], // No lines during request phase
         }),
@@ -186,8 +197,27 @@ export default function NewSalesOrderPage() {
               <p className="text-sm text-muted-foreground">{selectedProject.description}</p>
             )}
             
+            {/* Requested Amount input */}
+            <div className="pt-2">
+              <Label htmlFor="requestedAmount">Requested Amount (₹) *</Label>
+              <Input
+                id="requestedAmount"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                value={requestedAmount}
+                onChange={(e) => setRequestedAmount(e.target.value)}
+                className="mt-2"
+                required
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                Estimated Price of project is {formatCurrency(selectedProject.budget)}
+              </p>
+            </div>
+
             {/* Note field */}
-            <div className="pt-4">
+            <div className="pt-2">
               <Label htmlFor="note">Additional Note (Optional)</Label>
               <Textarea
                 id="note"

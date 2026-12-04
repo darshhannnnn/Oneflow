@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import UploadCoverDialog from "./UploadCoverDialog";
 import EditTaskDialog from "./EditTaskDialog";
 import ImageCarousel from "./ImageCarousel";
@@ -354,6 +354,13 @@ function KanbanColumn({ column, tasks, activeId, onEdit, onDelete, onChangeCover
 export default function KanbanBoard({ tasks: initialTasks, onTaskUpdate, canManageTasks = true, userId, userRole, projectMembers = [], projectManager = null }) {
   const [tasks, setTasks] = useState(initialTasks || []);
   const [activeId, setActiveId] = useState(null);
+
+  const [prevInitialTasks, setPrevInitialTasks] = useState(initialTasks);
+  if (initialTasks !== prevInitialTasks) {
+    setTasks(initialTasks || []);
+    setPrevInitialTasks(initialTasks);
+  }
+
   const [uploadDialogOpen, setUploadDialogOpen] = useState(false);
   const [selectedTaskForCover, setSelectedTaskForCover] = useState(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);

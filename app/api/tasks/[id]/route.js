@@ -194,14 +194,14 @@ export async function PATCH(req, context) {
       // Admins and project managers can update all fields
       if (title !== undefined) updateData.title = title;
       if (description !== undefined) updateData.description = description;
-      if (assigneeId !== undefined) updateData.assigneeId = assigneeId;
+      if (assigneeId !== undefined) updateData.assigneeId = assigneeId ? assigneeId : null;
       if (status !== undefined) updateData.status = status;
       if (priority !== undefined) updateData.priority = priority;
       if (deadline !== undefined) updateData.deadline = deadline ? new Date(deadline) : null;
       if (estimateHours !== undefined) updateData.estimateHours = estimateHours ? parseFloat(estimateHours) : null;
       if (loggedHours !== undefined) updateData.loggedHours = parseFloat(loggedHours);
       if (orderIndex !== undefined) updateData.orderIndex = parseInt(orderIndex);
-      if (coverUrl !== undefined) updateData.coverUrl = coverUrl;
+      if (coverUrl !== undefined) updateData.coverUrl = coverUrl ? coverUrl : null;
       if (images !== undefined) updateData.images = images;
     } else {
       return NextResponse.json(

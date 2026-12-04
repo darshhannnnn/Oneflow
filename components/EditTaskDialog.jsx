@@ -240,16 +240,23 @@ export default function EditTaskDialog({ isOpen, onClose, task, onTaskUpdated, c
       // Combine existing images with newly uploaded ones
       const allImages = [...formData.images, ...newImageUrls];
 
+      const payload = isTeamMember
+        ? {
+            status: formData.status,
+            loggedHours: formData.loggedHours,
+          }
+        : {
+            ...formData,
+            images: allImages,
+            assigneeId: formData.assigneeId === "unassigned" ? null : formData.assigneeId,
+          };
+
       const response = await fetch(`/api/tasks/${task.id}`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          ...formData,
-          images: allImages,
-          assigneeId: formData.assigneeId === "unassigned" ? null : formData.assigneeId,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (response.ok) {

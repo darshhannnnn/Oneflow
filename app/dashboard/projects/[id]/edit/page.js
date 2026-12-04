@@ -38,6 +38,8 @@ export default function EditProjectPage() {
     startDate: "",
     endDate: "",
     budget: "",
+    totalCost: "",
+    totalRevenue: "",
   });
 
   useEffect(() => {
@@ -76,6 +78,8 @@ export default function EditProjectPage() {
           startDate: data.startDate ? new Date(data.startDate).toISOString().split("T")[0] : "",
           endDate: data.endDate ? new Date(data.endDate).toISOString().split("T")[0] : "",
           budget: data.budget || "",
+          totalCost: data.totalCost || "",
+          totalRevenue: data.totalRevenue || "",
         });
       } else {
         alert("Failed to load project");
@@ -332,6 +336,45 @@ export default function EditProjectPage() {
                 <p className="text-sm text-red-600">{fieldErrors.budget}</p>
               )}
             </div>
+
+            {/* Total Cost & Revenue (Admin Only) */}
+            {session?.user?.role === "ADMIN" && (
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="totalCost">Total Cost (₹)</Label>
+                  <Input
+                    id="totalCost"
+                    name="totalCost"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={formData.totalCost}
+                    onChange={handleChange}
+                    placeholder="0.00"
+                  />
+                  {fieldErrors.totalCost && (
+                    <p className="text-sm text-red-600">{fieldErrors.totalCost}</p>
+                  )}
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="totalRevenue">Total Revenue (₹)</Label>
+                  <Input
+                    id="totalRevenue"
+                    name="totalRevenue"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value={formData.totalRevenue}
+                    onChange={handleChange}
+                    placeholder="0.00"
+                  />
+                  {fieldErrors.totalRevenue && (
+                    <p className="text-sm text-red-600">{fieldErrors.totalRevenue}</p>
+                  )}
+                </div>
+              </div>
+            )}
           </CardContent>
         </Card>
 
